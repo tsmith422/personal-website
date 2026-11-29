@@ -493,6 +493,10 @@
         flex: 0 0 clamp(280px, 24vw, 480px);
         width: clamp(280px, 24vw, 480px);
         margin: 0;
+        /* make the TOC sticky to the top of the viewport (scrolls with the page) */
+        position: sticky;
+        top: calc(var(--header-offset, 56px) + 16px);
+        align-self: flex-start;
     }
 
     #project-page .project-toc .text-card {

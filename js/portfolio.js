@@ -47,7 +47,7 @@
             thumb: '../assets/projects/panda-express-pos/customer.png',
             category: 'academic',
             short: 'Point-of-sale system for the Panda Express menu',
-            url: '#'
+            url: './projects/panda-express-pos.html'
         }
         // {
         //     id: 'rev-bot',

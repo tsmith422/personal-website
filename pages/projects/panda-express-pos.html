@@ -1,0 +1,161 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+  <title>Panda Express POS</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" id="stylesheet" href="../../css/style-light.css">
+  <link rel="icon" id="favicon" href="../../assets/favicon-dark.png">
+</head>
+
+<body>
+  <div data-include="../../partials/header-project.html"></div>
+
+  <section class="subpage-hero">
+    <h1><a href="../portfolio.html" aria-label="Back to Portfolio">Portfolio</a> ≻ Panda Express POS</h1>
+  </section>
+
+  <main class="project-info" id="project-page">
+    <div class="wid-inner">
+      <div class="wid-text" style="width:100%;">
+        <!-- Intro card immediately below hero -->
+        <section class="text-card" id="intro">
+          <h2 class="card-heading">Point-of-Sale System</h2>
+          <div class="card-divider" aria-hidden="true"></div>
+          <p class="lead">A web-based point-of-sale system inspired by Panda Express, featuring separate customer,
+            cashier, and manager interfaces for order processing, inventory management, and restaurant operations.
+          </p>
+          <img class="in-card-image" src="../../assets/projects/panda-express-pos/order.png"
+            alt="Screenshot of the customer interface of the Panda Express POS system, showing a menu with meal options and a shopping cart." />
+        </section>
+
+        <!-- Following cards stacked vertically -->
+        <section class="text-card" id="overview">
+          <h2 class="card-heading">Overview</h2>
+          <div class="card-divider" aria-hidden="true"></div>
+          <p>Restaurants need to manage customer orders, inventory, menu items, and employees while keeping their
+            operations running smoothly. Our team developed a point-of-sale system that brings these tasks together
+            through three interfaces designed for different users: <strong>customers</strong>,
+            <strong>cashiers</strong>, and <strong>managers</strong>.
+          </p>
+
+          <img class="in-card-image" src="../../assets/projects/panda-express-pos/manager.png"
+            alt="Screenshot of the manager interface of the Panda Express POS system, showing a dashboard with inventory, employee, menu item, and order history management options." />
+
+          <p>
+            Built by a four-person team, the application uses <strong>React</strong>, <strong>Node.js</strong>,
+            <strong>PostgreSQL</strong>, and <strong>REST APIs</strong>, with both the frontend and backend deployed on
+            Render.
+          </p>
+
+          <p>
+            As project lead, I was responsible for gathering requirements, breaking them down into manageable tasks,
+            assigning work based on team members' strengths and interests, and coordinating development across three
+            Scrum sprints. I also contributed to full-stack development, working on menu management, user
+            authentication, order processing, and database integration.
+          </p>
+
+          <img class="in-card-image" src="../../assets/projects/panda-express-pos/backlog.png"
+            alt="Screenshot of the sprint backlog for the Panda Express POS system, showing a list of pending tasks and their status." />
+        </section>
+
+        <section class="text-card" id="requirements">
+          <h2 class="card-heading">Requirements / Scope</h2>
+          <div class="card-divider" aria-hidden="true"></div>
+          <p>
+            The application was designed around three main interfaces:
+          </p>
+          <ul>
+            <li><strong>Customer Interface:</strong> Provide an intutitive order experience with simple menu navigation,
+              meal customization, and accessibility features.</li>
+            <li><strong>Cashier Interface:</strong> Allow employees to quickly create and customize orders, with an
+              interface designed for efficient use during busy periods.</li>
+            <li><strong>Manager Interface:</strong> Provide tools for managing restaurant operations, including
+              inventory, menu items, employee information, transaction history, and reports.</li>
+          </ul>
+          <p>
+            Additional system requirements included:
+          </p>
+          <ul>
+            <li><strong>Order Processing:</strong> Allow customers and cashiers to build orders by selecting meals and
+              individual menu items.</li>
+            <li><strong>Inventory Management:</strong> Track ingredient quantities and automatically deduct inventory
+              based on the items included in an order.</li>
+            <li><strong>Menu Management:</strong> Allow managers to add, update, and remove menu items, including their
+              prices and ingredients used for each item.</li>
+            <li><strong>Employee Management:</strong> Store employee information and support different access levels for
+              cashiers and managers while allowing managers to add, update, and remove employees.</li>
+            <li><strong>Transaction History:</strong> Store completed orders and make previous transactions available
+              for
+              review with charts and reports for analysis.</li>
+            <li><strong>User Authentication:</strong> Validate user credentials and provide appropriate access to the
+              application.</li>
+          </ul>
+        </section>
+
+        <img class="in-card-image" src="../../assets/projects/panda-express-pos/graph.png"
+          alt="Screenshot of the analytics dashboard of the Panda Express POS system, showing number of orders per day." />
+
+        <section class="text-card" id="highlights">
+          <h2 class="card-heading">Highlights</h2>
+          <div class="card-divider" aria-hidden="true"></div>
+          <ul>
+            <li><strong>Project Leadership:</strong> Led a four-person team through three Scrum sprints, organizing
+              development tasks, assigning responsibilities, and tracking progress.</li>
+            <li><strong>Requirements & Task Planning:</strong> Gathered project requirements and broke them into smaller
+              tasks, assigning work based on teammates' strengths and interests.</li>
+            <li><strong>Team Organization:</strong> Created and maintained a shared Google Drive containing our project
+              backlog, task tracking spreadsheets, progress charts, and documentation from all nine Scrum meetings. Also
+              organized a Discord server to centralize communication and project resources.</li>
+            <li><strong>Menu Management:</strong> Developed frontend functionality for displaying menu items on the
+              manager interface and creating, updating, and removing items, with changes reflected in the database.</li>
+            <li><strong>User Authentication:</strong> Implemented credential validation, session handling, and
+              role-based authentication and authorization for cashiers and managers using Google OAuth.</li>
+            <li><strong>Order Processing:</strong> Connected customer/cashier orders to the backend and storing
+              transaction history in the database.</li>
+            <li><strong>Inventory Integration:</strong> Worked on the logic connecting menu items to their required
+              ingredients, allowing inventory quantities to be automatically reduced when orders were placed.</li>
+            <li><strong>User Feedback:</strong> Gathered feedback from an experienced POS system user and used it to
+              improve the ordering interface and navigation.</li>
+            <li><strong>Deployment:</strong> Handled the deployment of the frontend and backend to Render, connecting
+              the application to its deployed database and external APIs.</li>
+          </ul>
+        </section>
+
+        <img class="in-card-image" src="../../assets/projects/panda-express-pos/inventory.png"
+          alt="Screenshot of the inventory management interface of the Panda Express POS system, showing a list of available ingredients and their quantities." />
+
+      </div>
+      <!-- Table of contents (built dynamically) - placed inside wid-inner so it can sit to the right on wide screens -->
+      <aside id="project-toc" class="project-toc" aria-label="Project table of contents">
+        <section class="text-card" id="toc-card">
+          <h2 class="card-heading">Contents</h2>
+          <div class="card-divider" aria-hidden="true"></div>
+          <nav>
+            <ul></ul>
+          </nav>
+        </section>
+        <section class="text-card" id="quick-info">
+          <h2 class="card-heading">Quick Info</h2>
+          <div class="card-divider" aria-hidden="true"></div>
+          <p><strong>Role:</strong> Project Lead / Full-Stack Developer</p>
+          <p><strong>Technologies:</strong> React, Node.js, PostgreSQL, REST APIs</p>
+          <p><strong>Status:</strong> Completed</p>
+          <p><strong>Timeline:</strong> October 2024 - December 2024</p>
+          <p><strong>Demo:</strong> <a
+              href="https://drive.google.com/file/d/1OUQOmTGaxmd0US5OxJOiVd_uWt3Z6Ulm/view?usp=sharing"
+              target="_blank">Live
+              Demo</a></p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <div data-include="../../partials/footer.html"></div>
+  <script src="../../js/includes.js"></script>
+  <script src="../../js/project-detail.js"></script>
+  <script src="../../js/script.js"></script>
+</body>
+
+</html>

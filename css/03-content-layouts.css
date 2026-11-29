@@ -438,6 +438,15 @@
     background: var(--panel);
 }
 
+#project-page #requirements > ul {
+    margin-top: 0.25em;
+}
+
+#project-page #requirements > ul > li + li,
+#project-page #highlights > ul > li + li {
+    margin-top: 0.75em;
+}
+
 /* Default: stack blocks vertically for project page */
 #project-page .wid-inner {
     display: block;

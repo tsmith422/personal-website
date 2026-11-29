@@ -113,11 +113,15 @@
       const h = card.querySelector('.card-heading');
       if(!h) return;
       const title = h.textContent.trim();
-      let id = card.id || slugify(title);
-      // ensure unique id
-      let uniq = id; let i=1;
-      while(document.getElementById(uniq)) { uniq = id + '-' + i; i++; }
-      id = uniq;
+      const baseId = card.id || slugify(title);
+      let id = baseId;
+      let suffix = 1;
+      let existing = document.getElementById(id);
+      while(existing && existing !== card){
+        id = baseId + '-' + suffix;
+        suffix++;
+        existing = document.getElementById(id);
+      }
       card.id = id;
       const li = document.createElement('li');
       const a = document.createElement('a');

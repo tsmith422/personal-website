@@ -317,7 +317,8 @@
     border-radius: 6px;
 }
 
-.project-toc a:hover {
+.project-toc a:hover,
+.project-toc a.active {
     color: #ffffff;
     background: linear-gradient(90deg, var(--nav-accent), var(--nav-accent-strong));
 }

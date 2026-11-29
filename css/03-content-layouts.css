@@ -317,13 +317,16 @@
     border-radius: 6px;
 }
 
-.project-toc a:hover {
+.project-toc a:hover,
+.project-toc a.active {
     color: #ffffff;
     background: linear-gradient(90deg, var(--nav-accent), var(--nav-accent-strong));
 }
 
 #project-page .in-card-image {
+    margin-bottom: 12px;
     cursor: zoom-in;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
@@ -397,6 +400,7 @@
         opacity: 0;
         transform: scale(0.94);
     }
+
     to {
         opacity: 1;
         transform: scale(1);
@@ -404,6 +408,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     #project-page .in-card-image,
     .project-image-lightbox[open] {
         transition: none;
@@ -431,6 +436,15 @@
 #project-page .text-card {
     margin-bottom: 18px;
     background: var(--panel);
+}
+
+#project-page #requirements > ul {
+    margin-top: 0.25em;
+}
+
+#project-page #requirements > ul > li + li,
+#project-page #highlights > ul > li + li {
+    margin-top: 0.75em;
 }
 
 /* Default: stack blocks vertically for project page */
@@ -489,6 +503,10 @@
         flex: 0 0 clamp(280px, 24vw, 480px);
         width: clamp(280px, 24vw, 480px);
         margin: 0;
+        /* make the TOC sticky to the top of the viewport (scrolls with the page) */
+        position: sticky;
+        top: calc(var(--header-offset, 56px) + 16px);
+        align-self: flex-start;
     }
 
     #project-page .project-toc .text-card {
@@ -723,4 +741,3 @@
 .resume-button:hover {
     transform: scale(1.03);
 }
-

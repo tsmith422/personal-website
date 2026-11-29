@@ -4,6 +4,45 @@
     return s.toString().toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
   }
 
+  let tocEntries = [];
+  let tocUpdatePending = false;
+
+  function updateActiveTOC(){
+    if(!tocEntries.length) return;
+
+    const headerOffset = parseFloat(
+      getComputedStyle(document.documentElement).getPropertyValue('--header-offset')
+    ) || 56;
+    const activationLine = headerOffset + 16;
+    let activeEntry = tocEntries[0];
+
+    tocEntries.forEach(entry => {
+      if(entry.card.getBoundingClientRect().top <= activationLine){
+        activeEntry = entry;
+      }
+    });
+
+    const atPageBottom = window.scrollY > 0 &&
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    if(atPageBottom) activeEntry = tocEntries[tocEntries.length - 1];
+
+    tocEntries.forEach(entry => {
+      const isActive = entry === activeEntry;
+      entry.link.classList.toggle('active', isActive);
+      if(isActive) entry.link.setAttribute('aria-current', 'location');
+      else entry.link.removeAttribute('aria-current');
+    });
+  }
+
+  function scheduleActiveTOCUpdate(){
+    if(tocUpdatePending) return;
+    tocUpdatePending = true;
+    window.requestAnimationFrame(() => {
+      tocUpdatePending = false;
+      updateActiveTOC();
+    });
+  }
+
   function initImageLightbox(){
     const images = document.querySelectorAll('#project-page .in-card-image');
     if(!images.length) return;
@@ -66,6 +105,7 @@
     const toc = document.querySelector('#project-toc ul');
     if(!toc) return;
     toc.innerHTML = '';
+    tocEntries = [];
     // find headings inside .text-card elements, but skip the TOC card itself
     const cards = document.querySelectorAll('#project-page .text-card');
     cards.forEach(card => {
@@ -73,11 +113,15 @@
       const h = card.querySelector('.card-heading');
       if(!h) return;
       const title = h.textContent.trim();
-      let id = card.id || slugify(title);
-      // ensure unique id
-      let uniq = id; let i=1;
-      while(document.getElementById(uniq)) { uniq = id + '-' + i; i++; }
-      id = uniq;
+      const baseId = card.id || slugify(title);
+      let id = baseId;
+      let suffix = 1;
+      let existing = document.getElementById(id);
+      while(existing && existing !== card){
+        id = baseId + '-' + suffix;
+        suffix++;
+        existing = document.getElementById(id);
+      }
       card.id = id;
       const li = document.createElement('li');
       const a = document.createElement('a');
@@ -90,13 +134,17 @@
       });
       li.appendChild(a);
       toc.appendChild(li);
+      tocEntries.push({card, link: a});
     });
+    updateActiveTOC();
   }
 
   // build after includes load and DOM ready
   function init(){
     buildTOC();
     initImageLightbox();
+    window.addEventListener('scroll', scheduleActiveTOCUpdate, {passive: true});
+    window.addEventListener('resize', scheduleActiveTOCUpdate);
   }
 
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init);

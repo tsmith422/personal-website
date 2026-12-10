@@ -111,11 +111,13 @@
     dialog.setAttribute('aria-label', 'Project video demo');
     dialog.innerHTML = `
       <button class="image-lightbox-close" type="button" aria-label="Close video demo">&times;</button>
+      <div class="project-video-options" role="group" aria-label="Choose a demo video" hidden></div>
       <iframe title="Project video demo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
     `;
     document.body.appendChild(dialog);
 
     const iframe = dialog.querySelector('iframe');
+    const options = dialog.querySelector('.project-video-options');
     const closeButton = dialog.querySelector('.image-lightbox-close');
 
     function closeLightbox(){
@@ -133,9 +135,60 @@
       if(event.target === dialog) closeLightbox();
     });
 
+    function parseVideos(button){
+      const data = button.dataset.video.trim();
+      if(!data){
+        console.error('Demo button has no video URL.', button);
+        return null;
+      }
+      if(!data.startsWith('[')){
+        return [{label: button.textContent.trim() || 'Demo', url: data}];
+      }
+
+      let videos;
+      try {
+        videos = JSON.parse(data);
+      } catch(error) {
+        console.error('Unable to parse demo video list.', error);
+        return null;
+      }
+
+      if(!Array.isArray(videos) || !videos.length ||
+        videos.some(video => !video || typeof video.label !== 'string' ||
+          !video.label.trim() || typeof video.url !== 'string' || !video.url.trim())){
+        console.error('Demo video lists must contain labeled video URLs.', button);
+        return null;
+      }
+      return videos;
+    }
+
+    function selectVideo(video, selectedIndex){
+      iframe.src = video.url;
+      iframe.title = video.label;
+      options.querySelectorAll('button').forEach((option, index) => {
+        option.setAttribute('aria-pressed', String(index === selectedIndex));
+      });
+    }
+
     buttons.forEach(button => {
       button.addEventListener('click', () => {
-        iframe.src = button.dataset.video;
+        const videos = parseVideos(button);
+        if(!videos) return;
+
+        options.replaceChildren();
+        options.hidden = videos.length < 2;
+        dialog.classList.toggle('has-video-options', videos.length > 1);
+        videos.forEach((video, index) => {
+          const option = document.createElement('button');
+          option.type = 'button';
+          option.className = 'project-video-option';
+          option.textContent = video.label;
+          option.setAttribute('aria-pressed', 'false');
+          option.addEventListener('click', () => selectVideo(video, index));
+          options.appendChild(option);
+        });
+
+        selectVideo(videos[0], 0);
         dialog.showModal();
         document.body.classList.add('image-lightbox-open');
         closeButton.focus();

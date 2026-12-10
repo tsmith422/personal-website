@@ -589,6 +589,40 @@
     border-radius: 8px;
 }
 
+.project-image-lightbox.has-video-options iframe {
+    width: min(80vw, 1100px, calc((92vh - 100px) * 16 / 9));
+    max-height: calc(92vh - 100px);
+}
+
+.project-video-options {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 52px 12px 12px;
+}
+
+.project-video-options[hidden] {
+    display: none;
+}
+
+.project-video-option {
+    padding: 6px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.project-video-option:hover,
+.project-video-option[aria-pressed="true"] {
+    border-color: transparent;
+    background: linear-gradient(90deg, var(--nav-accent), var(--nav-accent-strong));
+    color: #ffffff;
+}
+
 /* Back-to-top floating button (dark theme) */
 .scroll-top {
     position: fixed;

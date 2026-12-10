@@ -1,0 +1,187 @@
+<!DOCTYPE HTML>
+<html>
+
+  <head>
+    <title>Project Title</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" id="stylesheet" href="../../css/style-light.css">
+    <link rel="icon" id="favicon" href="../../assets/favicon-dark.png">
+  </head>
+
+  <body>
+    <div data-include="../../partials/header-project.html"></div>
+
+    <section class="subpage-hero">
+      <h1><a href="../portfolio.html"
+          aria-label="Back to Portfolio">Portfolio</a> ≻ Project Title</h1>
+    </section>
+
+    <main class="project-info" id="project-page">
+      <div class="wid-inner">
+        <div class="wid-text" style="width:100%;">
+          <!-- Intro card immediately below hero -->
+          <section class="text-card" id="intro">
+            <h2 class="card-heading">Project Title</h2>
+            <div class="card-divider" aria-hidden="true"></div>
+            <p class="lead">A Python Discord bot that automates student
+              membership verification, role assignment, and server onboarding by
+              connecting Discord with Google Sheets, reducing the manual work
+              required from organization officers.</p>
+            <img src="../../assets/projects/rev-bot/discord-log.png"
+              alt="Screenshot of the bot's verification log in Discord"
+              class="in-card-image" id="discord-log">
+          </section>
+
+          <!-- Following cards stacked vertically -->
+          <section class="text-card" id="overview">
+            <h2 class="card-heading">Overview</h2>
+            <div class="card-divider" aria-hidden="true"></div>
+            <p>Managing a large student Discord server requires keeping track of
+              members, verifying membership, assigning roles, and helping new
+              students get settled. Previously, much of this work required
+              officers to manually verify information and manage server
+              access.
+            </p>
+
+            <p>I independently developed a Python Discord bot to automate these
+              responsibilities. Students use a /verify command to open a form
+              where they submit their name and UIN. The bot checks their
+              information against student records stored in Google Sheets and
+              automatically updates their server roles and nickname based on the
+              result.
+            </p>
+
+            <img src="../../assets/projects/rev-bot/verify.png"
+              alt="Screenshot of the bot's verification modal in Discord"
+              class="in-card-image" id="verify-modal">
+
+            <p>Beyond verification, the bot supports onboarding instructions,
+              academy-specific roles, optional notification roles, and scheduled
+              university event announcements. It runs continuously on a
+              Raspberry Pi and has been used by at least 100 students over
+              approximately two years.
+            </p>
+
+            <img src="../../assets/projects/rev-bot/bot.png"
+              alt="Picture of the raspberry pi running the bot"
+              class="in-card-image" id="bot-pi">
+          </section>
+
+          <section class="text-card" id="requirements">
+            <h2 class="card-heading">Requirements / Scope</h2>
+            <div class="card-divider" aria-hidden="true"></div>
+            <p>The bot was designed to reduce manual server administration and
+              make joining and navigating the community easier for students.
+            </p>
+            <p>Key requirements included:</p>
+            <ul>
+              <li><strong>Membership Verification:</strong> Allow students to
+                submit their first
+                name, last name, and UIN through a Discord form and verify their
+                information against Google Sheets records.</li>
+              <li><strong>Automatic Role Assignment:</strong> Assign or remove
+                verification roles
+                based on the result of the membership check.</li>
+              <li><strong>Nickname Management:</strong> Automatically update
+                members' Discord
+                nicknames using their submitted names, making students easier to
+                identify within the server.</li>
+              <li><strong>Academy-Specific Roles:</strong> Organize students by
+                their respective
+                engineering academies.</li>
+              <li><strong>Notification Roles:</strong> Allow members to select
+                optional roles for
+                receiving relevant announcements.</li>
+              <li><strong>New Member Onboarding:</strong> Provide instructions
+                and resources to
+                help new students navigate the server.</li>
+              <li><strong>Event Announcements:</strong> Retrieve upcoming Texas
+                A&M College of
+                Engineering events from a JSON feed and automatically share
+                weekly announcements.</li>
+              <li><strong>Error Handling & Logging:</strong> Handle invalid
+                submissions and
+                unexpected errors while keeping officers informed of important
+                bot activity.</li>
+              <li><strong>Continuous Availability:</strong> Host the bot on a
+                Raspberry Pi so it
+                can operate independently of a personal computer.</li>
+            </ul>
+          </section>
+
+          <img src="../../assets/projects/rev-bot/events.png"
+            alt="Screenshot of the bot's event announcement in Discord"
+            class="in-card-image">
+
+          <section class="text-card" id="highlights">
+            <h2 class="card-heading">Highlights</h2>
+            <div class="card-divider" aria-hidden="true"></div>
+            <ul>
+              <li><strong>Independent Development:</strong> Designed, developed,
+                and deployed the bot entirely on my own, handling everything
+                from Discord functionality to deployment.</li>
+              <li><strong>Automated Membership Verification:</strong> Integrated
+                Discord with Google Sheets using gspread to retrieve student
+                UINs and verify submitted information. Converted retrieved UINs
+                into a Python set for efficient membership lookups.</li>
+              <li><strong>Custom Discord Interface:</strong> Built a /verify
+                slash command that opens a custom modal for students to submit
+                their information, with input validation before
+                verification.</li>
+              <li><strong>Automated Server Management:</strong> Implemented
+                automatic role assignment and removal, along with nickname
+                updates based on submitted student information.</li>
+              <li><strong>Scheduled Event Announcements:</strong> Integrated a
+                JSON event feed to retrieve upcoming university events and
+                automatically publish weekly announcements to a designated
+                Discord channel.</li>
+              <li><strong>Error Handling & Logging:</strong> Implemented error
+                handling for role and nickname updates, with activity logs sent
+                to a dedicated Discord channel for easier troubleshooting.</li>
+              <li><strong>Raspberry Pi Deployment:</strong> Configured and
+                deployed the bot on a Raspberry Pi, allowing it to run
+                continuously without relying on my personal computer.</li>
+              <li><strong>Real-World Usage:</strong> Supported at least 100
+                students over approximately two years of operation.</li>
+            </ul>
+          </section>
+        </div>
+        <!-- Table of contents (built dynamically) - placed inside wid-inner so it can sit to the right on wide screens -->
+        <aside id="project-toc" class="project-toc"
+          aria-label="Project table of contents">
+          <section class="text-card" id="toc-card">
+            <h2 class="card-heading">Contents</h2>
+            <div class="card-divider" aria-hidden="true"></div>
+            <nav>
+              <ul></ul>
+            </nav>
+          </section>
+          <section class="text-card" id="quick-info">
+            <h2 class="card-heading">Quick Info</h2>
+            <div class="card-divider" aria-hidden="true"></div>
+            <p><strong>Role:</strong> Sole Developer</p>
+            <p><strong>Technologies:</strong> Python, Discord.py, gspread,
+              requests</p>
+            <p><strong>Status:</strong> Deployed</p>
+            <p><strong>Timeline:</strong> June 2024 - September 2024</p>
+            <p><strong>Repository:</strong> <a
+                href="https://github.com/tsmith422/academies-authenticator-bot"
+                target="_blank">GitHub
+                Link</a></p>
+            <p><strong>Demo:</strong> <a
+                href="https://drive.google.com/file/d/1qjE3E462T1yIc2E01pRmLebOr7klNWCm/view?usp=drive_link"
+                target="_blank">Live
+                Demo</a></p>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <div data-include="../../partials/footer.html"></div>
+    <script src="../../js/includes.js"></script>
+    <script src="../../js/project-detail.js"></script>
+    <script src="../../js/script.js"></script>
+  </body>
+
+</html>

@@ -544,6 +544,8 @@
 
 /* quick-info: ensure action links inside the quick-info card size to content only */
 #project-page #quick-info a,
+#project-page #quick-info button,
+.text-card #quick-info button,
 .text-card #quick-info a {
     display: inline-block;
     width: auto;
@@ -552,19 +554,73 @@
     text-decoration: none;
     font-weight: 700;
     margin-left: 3px;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    cursor: pointer;
+    appearance: none;
 }
 
 /* quick-info color variants */
 #project-page #quick-info a.repo {
     background: rgba(255, 255, 255, 0.04);
-    color: var(--text);
+    color: var(--muted);
     border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-#project-page #quick-info a.demo {
+#project-page #quick-info .demo-button {
+    background: transparent;
+    border: 0;
+    color: var(--muted);
+    transition: color 180ms ease;
+}
+
+#project-page #quick-info .demo-button:hover {
+    color: #ffffff;
     background: linear-gradient(90deg, var(--nav-accent), var(--nav-accent-strong));
-    color: #fff;
-    border: none;
+}
+
+.project-image-lightbox iframe {
+    display: block;
+    width: min(80vw, 1100px, calc((92vh - 36px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    max-height: calc(92vh - 36px);
+    border: 0;
+    border-radius: 8px;
+}
+
+.project-image-lightbox.has-video-options iframe {
+    width: min(80vw, 1100px, calc((92vh - 100px) * 16 / 9));
+    max-height: calc(92vh - 100px);
+}
+
+.project-video-options {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 52px 12px 12px;
+}
+
+.project-video-options[hidden] {
+    display: none;
+}
+
+.project-video-option {
+    padding: 6px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.project-video-option:hover,
+.project-video-option[aria-pressed="true"] {
+    border-color: transparent;
+    background: linear-gradient(90deg, var(--nav-accent), var(--nav-accent-strong));
+    color: #ffffff;
 }
 
 /* Back-to-top floating button (dark theme) */

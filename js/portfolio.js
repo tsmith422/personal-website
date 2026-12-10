@@ -48,15 +48,15 @@
             category: 'academic',
             short: 'Point-of-sale system for the Panda Express menu',
             url: './projects/panda-express-pos.html'
-        }
-        // {
-        //     id: 'rev-bot',
-        //     title: 'Rev Bot',
-        //     thumb: '../assets/projects/rev-bot/discord-log.png',
-        //     category: 'personal',
-        //     short: 'Discord bot that automates role assignment with Google Sheets',
-        //     url: './projects/project-template.html'
-        // },
+        },
+        {
+            id: 'rev-bot',
+            title: 'Rev Bot',
+            thumb: '../assets/projects/rev-bot/rev.png',
+            category: 'personal',
+            short: 'Discord bot that automates role assignment with Google Sheets',
+            url: './projects/rev-bot.html'
+        },
         // {
         //     id: 'wordle-javafx',
         //     title: 'Wordle (JavaFX)',

@@ -101,6 +101,48 @@
     });
   }
 
+  function initVideoLightbox(){
+    const buttons = document.querySelectorAll('#project-page #quick-info .demo-button[data-video]');
+    if(!buttons.length) return;
+
+    const dialog = document.createElement('dialog');
+    dialog.id = 'project-video-lightbox';
+    dialog.className = 'project-image-lightbox';
+    dialog.setAttribute('aria-label', 'Project video demo');
+    dialog.innerHTML = `
+      <button class="image-lightbox-close" type="button" aria-label="Close video demo">&times;</button>
+      <iframe title="Project video demo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    `;
+    document.body.appendChild(dialog);
+
+    const iframe = dialog.querySelector('iframe');
+    const closeButton = dialog.querySelector('.image-lightbox-close');
+
+    function closeLightbox(){
+      if(dialog.open) dialog.close();
+      iframe.src = '';
+      document.body.classList.remove('image-lightbox-open');
+    }
+
+    closeButton.addEventListener('click', closeLightbox);
+    dialog.addEventListener('close', () => {
+      iframe.src = '';
+      document.body.classList.remove('image-lightbox-open');
+    });
+    dialog.addEventListener('click', event => {
+      if(event.target === dialog) closeLightbox();
+    });
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        iframe.src = button.dataset.video;
+        dialog.showModal();
+        document.body.classList.add('image-lightbox-open');
+        closeButton.focus();
+      });
+    });
+  }
+
   function buildTOC(){
     const toc = document.querySelector('#project-toc ul');
     if(!toc) return;
@@ -143,6 +185,7 @@
   function init(){
     buildTOC();
     initImageLightbox();
+    initVideoLightbox();
     window.addEventListener('scroll', scheduleActiveTOCUpdate, {passive: true});
     window.addEventListener('resize', scheduleActiveTOCUpdate);
   }

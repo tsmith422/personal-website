@@ -413,8 +413,9 @@ footer {
 
 .hero-pfp {
     width: clamp(96px, 20vw, 200px);
-    height: auto;
+    height: clamp(96px, 20vw, 200px);
     border: 2px solid var(--text);
     border-radius: 50%;
     object-fit: cover;
+    object-position: 50% 30%;
 }

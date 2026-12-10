@@ -54,7 +54,7 @@
             title: 'Rev Bot',
             thumb: '../assets/projects/rev-bot/rev.png',
             category: 'personal',
-            short: 'Discord bot that automates role assignment with Google Sheets',
+            short: 'Discord bot that automates member verification using Google Sheets API',
             url: './projects/rev-bot.html'
         },
         // {

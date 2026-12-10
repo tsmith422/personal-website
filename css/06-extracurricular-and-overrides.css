@@ -30,6 +30,11 @@
     display: block;
 }
 
+#presenting-japanese{
+    aspect-ratio: 16 / 9;
+    object-position: bottom;
+}
+
 /* Extracurricular grid: fluid cards that wrap as the viewport narrows */
 .extracurricular-grid {
     display: grid;

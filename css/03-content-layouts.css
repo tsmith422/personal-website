@@ -330,6 +330,21 @@
     transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
+#project-page #discord-log {
+    aspect-ratio: 16 / 9;
+    object-position: 50% 27%;
+}
+
+#project-page #verify-modal {
+    aspect-ratio: 16 / 9;
+    object-position: top;
+}
+
+#project-page #bot-pi {
+    aspect-ratio: 16 / 9;
+    object-position: 50% 50%;
+}
+
 #project-page .in-card-image:hover {
     transform: scale(1.01);
 }
@@ -438,12 +453,12 @@
     background: var(--panel);
 }
 
-#project-page #requirements > ul {
+#project-page #requirements>ul {
     margin-top: 0.25em;
 }
 
-#project-page #requirements > ul > li + li,
-#project-page #highlights > ul > li + li {
+#project-page #requirements>ul>li+li,
+#project-page #highlights>ul>li+li {
     margin-top: 0.75em;
 }
 
